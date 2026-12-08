@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회원가입</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="nav">
+    <a href="/">온라인 도서관</a>
+    {% if username %}
+        <a href="/my">내 작품</a>
+        <span>{{ username }}님</span>
+        <a href="/logout">로그아웃</a>
+    {% else %}
+        <a href="/login">로그인</a>
+        <a href="/signup">회원가입</a>
+    {% endif %}
+</div>
+<div class="container">
+<h1>회원가입</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post" action="/signup">
+    아이디 <input type="text" name="username"><br>
+    비밀번호 <input type="password" name="password"><br>
+    비밀번호 확인 <input type="password" name="password2"><br>
+    <button type="submit">가입하기</button>
+</form>
+</div>
+</body>
+</html>

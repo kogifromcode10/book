@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>작품 관리</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="nav">
+    <a href="/">온라인 도서관</a>
+    {% if username %}
+        <a href="/my">내 작품</a>
+        <span>{{ username }}님</span>
+        <a href="/logout">로그아웃</a>
+    {% else %}
+        <a href="/login">로그인</a>
+        <a href="/signup">회원가입</a>
+    {% endif %}
+</div>
+<div class="container">
+<h1>{{ novel.title }} 관리</h1>
+<a href="/novel/{{ novel.id }}">독자 화면 보기</a>
+
+<h2>작품 정보</h2>
+<form method="post" action="/my/novel/{{ novel.id }}/update">
+    제목 <input type="text" name="title" value="{{ novel.title }}"><br>
+    소개 <br>
+    <textarea name="description" rows="3">{{ novel.description }}</textarea><br>
+    <button type="submit">저장</button>
+</form>
+
+<h2>회차</h2>
+<a href="/my/novel/{{ novel.id }}/new">새 회차 쓰기</a>
+
+<form method="post" action="/my/novel/{{ novel.id }}/upload" enctype="multipart/form-data">
+    <p>txt 파일로 올리기 (첫 줄이 제목)</p>
+    <input type="file" name="files" multiple>
+    <button type="submit">업로드</button>
+</form>
+
+{% for e in episodes %}
+<div class="item">
+    {{ e.number }}화 - {{ e.title }}
+    <a href="/my/novel/{{ novel.id }}/edit/{{ e.number }}">수정</a>
+    <form method="post" action="/my/novel/{{ novel.id }}/delete_episode/{{ e.number }}" style="display:inline;" onsubmit="return confirm('삭제할까요?');">
+        <button type="submit">삭제</button>
+    </form>
+</div>
+{% endfor %}
+
+<h2>삽화</h2>
+<form method="post" action="/my/novel/{{ novel.id }}/upload_image" enctype="multipart/form-data">
+    <input type="file" name="images" multiple>
+    <button type="submit">업로드</button>
+</form>
+
+{% for im in images %}
+<div class="item">
+    <img src="/static/uploads/{{ novel.id }}_{{ im.filename }}" width="80">
+    {{ im.filename }}
+    <form method="post" action="/my/novel/{{ novel.id }}/delete_image/{{ im.id }}" style="display:inline;" onsubmit="return confirm('삭제할까요?');">
+        <button type="submit">삭제</button>
+    </form>
+</div>
+{% endfor %}
+
+<h2>작품 삭제</h2>
+<form method="post" action="/my/novel/{{ novel.id }}/delete" onsubmit="return confirm('정말 삭제할까요? 되돌릴 수 없어요');">
+    <button type="submit">이 작품 삭제</button>
+</form>
+</div>
+</body>
+</html>

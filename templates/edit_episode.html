@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회차 쓰기</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="nav">
+    <a href="/">온라인 도서관</a>
+    {% if username %}
+        <a href="/my">내 작품</a>
+        <span>{{ username }}님</span>
+        <a href="/logout">로그아웃</a>
+    {% else %}
+        <a href="/login">로그인</a>
+        <a href="/signup">회원가입</a>
+    {% endif %}
+</div>
+<div class="container">
+{% if ep %}
+<h1>{{ ep.number }}화 수정</h1>
+<form method="post" action="/my/novel/{{ novel.id }}/edit/{{ ep.number }}">
+{% else %}
+<h1>새 회차 쓰기</h1>
+<form method="post" action="/my/novel/{{ novel.id }}/new">
+{% endif %}
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    제목 <input type="text" name="title" value="{% if ep %}{{ ep.title }}{% endif %}"><br>
+    <textarea name="content" id="content" rows="20" cols="60">{% if ep %}{{ ep.content }}{% endif %}</textarea><br>
+    <p>한 줄에 *** 만 쓰면 구분선, ![](파일이름) 쓰면 삽화예요.</p>
+
+    {% for im in images %}
+    <button type="button" onclick="addImage('{{ im.filename }}')">{{ im.filename }}</button>
+    {% endfor %}
+    <br><br>
+    <button type="submit">저장</button>
+    <a href="/my/novel/{{ novel.id }}">취소</a>
+</form>
+
+<script>
+function addImage(name) {
+    var box = document.getElementById("content");
+    box.value = box.value + "\n![](" + name + ")\n";
+}
+</script>
+</div>
+</body>
+</html>

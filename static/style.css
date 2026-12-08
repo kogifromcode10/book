@@ -1,0 +1,109 @@
+
+/* 전체 페이지 */
+body {
+    font-family: sans-serif;
+    margin: 0;
+    background-color: #f5f6fa;
+    color: #333333;
+    line-height: 1.6;
+}
+
+/* 상단 메뉴 */
+.nav {
+    background-color: #ffffff;
+    padding: 15px 20px;
+    border-bottom: 1px solid #dddddd;
+}
+
+.nav a {
+    margin-right: 20px;
+    color: #444444;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav a:hover {
+    color: #4a78e8;
+}
+
+/* 메인 콘텐츠 */
+.container {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* 목록 항목 */
+.item {
+    border-bottom: 1px solid #eeeeee;
+    padding: 15px 10px;
+}
+
+.item:last-child {
+    border-bottom: none;
+}
+
+.item span {
+    margin-left: 10px;
+    color: #888888;
+    font-size: 14px;
+}
+
+/* 오류 메시지 */
+.error {
+    color: #e74c3c;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* 입력창 */
+input[type=text],
+input[type=password] {
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    outline: none;
+}
+
+input[type=text]:focus,
+input[type=password]:focus,
+textarea:focus {
+    border-color: #4a78e8;
+}
+
+/* 글 입력 영역 */
+textarea {
+    max-width: 100%;
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    font-family: sans-serif;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+/* 버튼 및 링크 영역 */
+.buttons {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.buttons a {
+    margin: 0 10px;
+    color: #4a78e8;
+    text-decoration: none;
+}
+
+.buttons a:hover {
+    text-decoration: underline;
+}
+
+/* 본문 텍스트 */
+#text p {
+    margin-bottom: 1em;
+    line-height: 1.8;
+}

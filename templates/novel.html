@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>작품</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="nav">
+    <a href="/">온라인 도서관</a>
+    {% if username %}
+        <a href="/my">내 작품</a>
+        <span>{{ username }}님</span>
+        <a href="/logout">로그아웃</a>
+    {% else %}
+        <a href="/login">로그인</a>
+        <a href="/signup">회원가입</a>
+    {% endif %}
+</div>
+<div class="container">
+<h1>{{ novel.title }}</h1>
+<p>작가: {{ novel.username }}</p>
+<p>{{ novel.description }}</p>
+
+{% if is_owner %}
+<a href="/my/novel/{{ novel.id }}">작품 관리</a>
+{% endif %}
+
+{% if episodes|length > 0 %}
+<p><a href="/read/{{ novel.id }}/{{ episodes[0].number }}">처음부터 읽기</a></p>
+{% else %}
+<p>아직 회차가 없어요.</p>
+{% endif %}
+
+{% for e in episodes %}
+<div class="item">
+    <a href="/read/{{ novel.id }}/{{ e.number }}">{{ e.number }}화 - {{ e.title }}</a>
+</div>
+{% endfor %}
+</div>
+</body>
+</html>

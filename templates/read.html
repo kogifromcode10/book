@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ novel.title }} - {{ ep.title }}</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body id="body">
+<div class="nav">
+    <a href="/novel/{{ novel.id }}">← {{ novel.title }}</a>
+    <button onclick="bigger()">글자 +</button>
+    <button onclick="smaller()">글자 -</button>
+    <button onclick="changeTheme()">테마</button>
+</div>
+
+<div class="container">
+<h2>{{ ep.number }}화 {{ ep.title }}</h2>
+<div id="text">
+{% for p in paragraphs %}
+    {% if p.type == "text" %}
+        <p>{{ p.text }}</p>
+    {% elif p.type == "hr" %}
+        <hr>
+    {% else %}
+        <img src="{{ p.src }}" style="max-width:100%;">
+    {% endif %}
+{% endfor %}
+</div>
+
+<div class="buttons">
+    {% if prev_ep %}
+    <a href="/read/{{ novel.id }}/{{ prev_ep.number }}">이전 화</a>
+    {% endif %}
+    <a href="/novel/{{ novel.id }}">목록</a>
+    {% if next_ep %}
+    <a href="/read/{{ novel.id }}/{{ next_ep.number }}">다음 화</a>
+    {% endif %}
+</div>
+</div>
+
+<script src="/static/read.js"></script>
+</body>
+</html>
