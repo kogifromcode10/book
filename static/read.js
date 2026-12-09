@@ -41,8 +41,6 @@ function smaller() {
 function changeTheme() {
     if (theme == "light") {
         theme = "sepia";
-    } else if (theme == "sepia") {
-        theme = "dark";
     } else {
         theme = "light";
     }
