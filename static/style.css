@@ -1,101 +1,44 @@
 
-/* =========================
-   기본 테마 변수
-========================= */
-
-:root {
-    color-scheme: light;
-
-    --bg-color: #f5f6fa;
-    --container-color: #ffffff;
-    --nav-color: #ffffff;
-    --text-color: #333333;
-    --sub-text-color: #777777;
-    --border-color: #dddddd;
-    --item-border: #eeeeee;
-    --input-bg: #ffffff;
-    --input-text: #333333;
-    --primary-color: #4a78e8;
-    --error-color: #e74c3c;
-    --shadow-color: rgba(0, 0, 0, 0.05);
-}
-
-/* =========================
-   다크 모드
-========================= */
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        color-scheme: dark;
-
-        --bg-color: #121212;
-        --container-color: #1e1e1e;
-        --nav-color: #1a1a1a;
-        --text-color: #eeeeee;
-        --sub-text-color: #bbbbbb;
-        --border-color: #383838;
-        --item-border: #333333;
-        --input-bg: #2a2a2a;
-        --input-text: #ffffff;
-        --primary-color: #82a5ff;
-        --error-color: #ff7777;
-        --shadow-color: rgba(0, 0, 0, 0.2);
-    }
-}
-
-/* =========================
-   전체 페이지
-========================= */
-
+/* 전체 페이지 */
 body {
     font-family: sans-serif;
     margin: 0;
-    background-color: var(--bg-color);
-    color: var(--text-color);
+    background-color: #f5f6fa;
+    color: #333333;
     line-height: 1.6;
 }
 
-/* =========================
-   상단 메뉴
-========================= */
-
+/* 상단 메뉴 */
 .nav {
-    background-color: var(--nav-color);
+    background-color: #ffffff;
     padding: 15px 20px;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 1px solid #dddddd;
 }
 
 .nav a {
     margin-right: 20px;
-    color: var(--text-color);
+    color: #444444;
     text-decoration: none;
     font-weight: bold;
 }
 
 .nav a:hover {
-    color: var(--primary-color);
+    color: #4a78e8;
 }
 
-/* =========================
-   메인 콘텐츠
-========================= */
-
+/* 메인 콘텐츠 */
 .container {
     max-width: 700px;
     margin: 30px auto;
     padding: 25px;
-    background-color: var(--container-color);
-    color: var(--text-color);
+    background-color: #ffffff;
     border-radius: 10px;
-    box-shadow: 0 2px 8px var(--shadow-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
-/* =========================
-   목록 항목
-========================= */
-
+/* 목록 항목 */
 .item {
-    border-bottom: 1px solid var(--item-border);
+    border-bottom: 1px solid #eeeeee;
     padding: 15px 10px;
 }
 
@@ -105,62 +48,45 @@ body {
 
 .item span {
     margin-left: 10px;
-    color: var(--sub-text-color);
+    color: #888888;
     font-size: 14px;
 }
 
-/* =========================
-   오류 메시지
-========================= */
-
+/* 오류 메시지 */
 .error {
-    color: var(--error-color);
+    color: #e74c3c;
     font-size: 14px;
     margin-bottom: 10px;
 }
 
-/* =========================
-   입력창
-========================= */
-
+/* 입력창 */
 input[type=text],
 input[type=password] {
     padding: 10px;
     margin-bottom: 10px;
-    border: 1px solid var(--border-color);
+    border: 1px solid #cccccc;
     border-radius: 5px;
     outline: none;
-    background-color: var(--input-bg);
-    color: var(--input-text);
-    box-sizing: border-box;
 }
 
 input[type=text]:focus,
 input[type=password]:focus,
 textarea:focus {
-    border-color: var(--primary-color);
+    border-color: #4a78e8;
 }
 
-/* =========================
-   글 입력 영역
-========================= */
-
+/* 글 입력 영역 */
 textarea {
     max-width: 100%;
     padding: 10px;
-    border: 1px solid var(--border-color);
+    border: 1px solid #cccccc;
     border-radius: 5px;
     font-family: sans-serif;
     resize: vertical;
     box-sizing: border-box;
-    background-color: var(--input-bg);
-    color: var(--input-text);
 }
 
-/* =========================
-   버튼 및 링크 영역
-========================= */
-
+/* 버튼 및 링크 영역 */
 .buttons {
     margin-top: 30px;
     text-align: center;
@@ -168,7 +94,7 @@ textarea {
 
 .buttons a {
     margin: 0 10px;
-    color: var(--primary-color);
+    color: #4a78e8;
     text-decoration: none;
 }
 
@@ -176,36 +102,117 @@ textarea {
     text-decoration: underline;
 }
 
-/* =========================
-   본문 텍스트
-========================= */
-
-#text {
-    color: var(--text-color);
-}
-
+/* 본문 텍스트 */
 #text p {
     margin-bottom: 1em;
     line-height: 1.8;
 }
 
-/* =========================
-   기타 입력 요소
-========================= */
+/* 전체 페이지 */
+body {
+    font-family: sans-serif;
+    margin: 0;
+    background-color: #f5f6fa;
+    color: #333333;
+    line-height: 1.6;
+}
 
-button {
-    background-color: var(--primary-color);
-    color: #ffffff;
-    border: none;
-    padding: 10px 16px;
+/* 상단 메뉴 */
+.nav {
+    background-color: #ffffff;
+    padding: 15px 20px;
+    border-bottom: 1px solid #dddddd;
+}
+
+.nav a {
+    margin-right: 20px;
+    color: #444444;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav a:hover {
+    color: #4a78e8;
+}
+
+/* 메인 콘텐츠 */
+.container {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* 목록 항목 */
+.item {
+    border-bottom: 1px solid #eeeeee;
+    padding: 15px 10px;
+}
+
+.item:last-child {
+    border-bottom: none;
+}
+
+.item span {
+    margin-left: 10px;
+    color: #888888;
+    font-size: 14px;
+}
+
+/* 오류 메시지 */
+.error {
+    color: #e74c3c;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* 입력창 */
+input[type=text],
+input[type=password] {
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #cccccc;
     border-radius: 5px;
-    cursor: pointer;
+    outline: none;
 }
 
-button:hover {
-    opacity: 0.85;
+input[type=text]:focus,
+input[type=password]:focus,
+textarea:focus {
+    border-color: #4a78e8;
 }
 
-::placeholder {
-    color: var(--sub-text-color);
+/* 글 입력 영역 */
+textarea {
+    max-width: 100%;
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    font-family: sans-serif;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+/* 버튼 및 링크 영역 */
+.buttons {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.buttons a {
+    margin: 0 10px;
+    color: #4a78e8;
+    text-decoration: none;
+}
+
+.buttons a:hover {
+    text-decoration: underline;
+}
+
+/* 본문 텍스트 */
+#text p {
+    margin-bottom: 1em;
+    line-height: 1.8;
 }
