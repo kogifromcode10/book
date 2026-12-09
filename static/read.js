@@ -11,8 +11,8 @@ if (localStorage.getItem("theme")) {
 }
 
 function apply() {
-    var text = document.getElementById("text");
     var body = document.getElementById("body");
+    var text = document.getElementById("text");
 
     text.style.fontSize = fontSize + "px";
     text.style.lineHeight = "1.8";
@@ -21,18 +21,27 @@ function apply() {
         body.style.backgroundColor = "#181818";
         body.style.color = "#ffffff";
 
+        text.style.backgroundColor = "#252525";
         text.style.color = "#ffffff";
+
     } else if (theme == "sepia") {
         body.style.backgroundColor = "#f4ecd8";
         body.style.color = "#333333";
 
+        text.style.backgroundColor = "#eee2c5";
         text.style.color = "#333333";
+
     } else {
         body.style.backgroundColor = "#ffffff";
         body.style.color = "#111111";
 
+        text.style.backgroundColor = "#ffffff";
         text.style.color = "#111111";
     }
+
+    text.querySelectorAll("p").forEach(function(p) {
+        p.style.color = "inherit";
+    });
 }
 
 function bigger() {
