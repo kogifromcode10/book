@@ -11,18 +11,27 @@ if (localStorage.getItem("theme")) {
 }
 
 function apply() {
-    document.getElementById("text").style.fontSize = fontSize + "px";
-    document.getElementById("text").style.lineHeight = "1.8";
+    var text = document.getElementById("text");
     var body = document.getElementById("body");
+
+    text.style.fontSize = fontSize + "px";
+    text.style.lineHeight = "1.8";
+
     if (theme == "dark") {
-        body.style.backgroundColor = "#222";
-        body.style.color = "#ddd";
+        body.style.backgroundColor = "#181818";
+        body.style.color = "#ffffff";
+
+        text.style.color = "#ffffff";
     } else if (theme == "sepia") {
         body.style.backgroundColor = "#f4ecd8";
-        body.style.color = "#333";
+        body.style.color = "#333333";
+
+        text.style.color = "#333333";
     } else {
-        body.style.backgroundColor = "white";
-        body.style.color = "black";
+        body.style.backgroundColor = "#ffffff";
+        body.style.color = "#111111";
+
+        text.style.color = "#111111";
     }
 }
 
